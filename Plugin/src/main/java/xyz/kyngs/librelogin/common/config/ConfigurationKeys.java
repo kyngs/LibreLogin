@@ -152,6 +152,16 @@ public class ConfigurationKeys {
             ConfigurateHelper::getInt
     );
 
+    public static final ConfigurationKey<List<String>> IP_LIMIT_WHITELIST = new ConfigurationKey<>(
+            "ip-limit-whitelist",
+            List.of(),
+            """
+                    IP addresses or CIDR ranges which are not subject to "ip-limit", for example a shared gateway, a school network or a web client proxy.
+                    Example: ["203.0.113.7", "198.51.100.0/24", "2001:db8::/32"]. Host names are not supported.
+                    """,
+            ConfigurateHelper::getStringList
+    );
+
     public static final ConfigurationKey<Boolean> AUTO_REGISTER = new ConfigurationKey<>(
             "auto-register",
             false,
