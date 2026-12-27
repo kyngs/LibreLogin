@@ -17,6 +17,7 @@ import xyz.kyngs.librelogin.common.AuthenticLibreLogin;
 import xyz.kyngs.librelogin.common.authorization.ProfileConflictResolutionStrategy;
 import xyz.kyngs.librelogin.common.command.InvalidCommandArgument;
 import xyz.kyngs.librelogin.common.config.ConfigurationKeys;
+import xyz.kyngs.librelogin.common.util.IpWhitelist;
 import xyz.kyngs.librelogin.common.database.AuthenticUser;
 import xyz.kyngs.librelogin.common.event.events.AuthenticAuthenticatedEvent;
 
@@ -199,7 +200,7 @@ public class AuthenticListeners<Plugin extends AuthenticLibreLogin<P, S>, P, S> 
             }
 
             var ipLimit = plugin.getConfiguration().get(ConfigurationKeys.IP_LIMIT);
-            if (ipLimit > 0) {
+            if (ipLimit > 0 && !IpWhitelist.contains(plugin.getConfiguration().get(ConfigurationKeys.IP_LIMIT_WHITELIST), ip)) {
                 var ipCount = plugin.getDatabaseProvider().getByIP(ip.getHostAddress()).size(); // Ideally, this should be a count query, but I'm too lazy to implement that and the performance impact is negligible.
 
                 if (ipCount >= ipLimit) {
