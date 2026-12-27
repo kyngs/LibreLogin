@@ -39,9 +39,12 @@ public class GeneralUtil {
     public static final ForkJoinPool ASYNC_POOL = new ForkJoinPool(4);
 
     public static String readInput(InputStream inputStream) throws IOException {
-        var input = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
-        inputStream.close();
-        return input;
+        // HttpURLConnection#getErrorStream() is null when an error response has no body
+        if (inputStream == null) return "";
+
+        try (inputStream) {
+            return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+        }
     }
 
     public static Throwable getFurthestCause(Throwable throwable) {
